@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>자유 게시판</title>
+    <style>table { width: 100%; border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; text-align: center; } th { background-color: #f2f2f2; }</style>
+</head>
+<body>
+    <h2>자유 게시판</h2>
+    
+    <form action="/" method="get">
+        <input type="text" name="search" placeholder="제목 검색" value="<%= search %>">
+        <button type="submit">검색</button>
+    </form>
+    <br>
+
+    <table>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>조회수</th>
+            <th>작성일</th>
+        </tr>
+        <% posts.forEach(post => { %>
+        <tr>
+            <td><%= post.id %></td>
+            <td style="text-align: left;">
+                <a href="/post/<%= post.id %>"><%= post.title %></a>
+            </td>
+            <td><%= post.author %></td>
+            <td><%= post.views %></td>
+            <td><%= post.created_at.toISOString().slice(0,10) %></td>
+        </tr>
+        <% }) %>
+    </table>
+
+    <div style="margin-top: 20px; text-align: center;">
+        <% for(let i=1; i<=totalPages; i++) { %>
+            <a href="/?page=<%= i %>&search=<%= search %>">[<%= i %>]</a>
+        <% } %>
+    </div>
+    <br>
+    <button onclick="location.href='/write'">글쓰기</button>
+</body>
+</html>

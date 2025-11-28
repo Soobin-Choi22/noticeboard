@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title><%= post.title %></title></head>
+<body>
+    <h2><%= post.title %></h2>
+    <p><strong>작성자:</strong> <%= post.author %> | <strong>조회수:</strong> <%= post.views %></p>
+    <hr>
+    <p><%= post.content %></p>
+    <hr>
+    <button onclick="location.href='/'">목록으로</button>
+    <button onclick="location.href='/edit/<%= post.id %>'">수정</button>
+    <button onclick="location.href='/delete/<%= post.id %>'">삭제</button>
+</body>
+</html>

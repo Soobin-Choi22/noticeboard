@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>글쓰기</title></head>
+<body>
+    <h2>글 작성하기</h2>
+    <form action="/write" method="post">
+        제목: <input type="text" name="title" required><br><br>
+        작성자: <input type="text" name="author" required><br><br>
+        내용: <textarea name="content" rows="10" cols="50" required></textarea><br><br>
+        <button type="submit">등록</button>
+        <button type="button" onclick="location.href='/'">취소</button>
+    </form>
+</body>
+</html>
